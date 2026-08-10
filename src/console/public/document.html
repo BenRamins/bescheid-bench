@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Document detail — Operator console</title>
+    <link rel="stylesheet" href="/index.css" />
+  </head>
+  <body>
+    <main>
+      <p><a href="/">&larr; Operator console</a></p>
+      <h1>Documents</h1>
+
+      <section class="card" aria-labelledby="list-heading">
+        <h2 id="list-heading">All documents</h2>
+
+        <div id="list-banner" class="warn" role="note"></div>
+
+        <p id="list-loading" class="note">Loading&hellip;</p>
+
+        <div id="list-filters" hidden>
+          <div>
+            <label class="lbl" for="filter-tier">Tier</label>
+            <select id="filter-tier">
+              <option value="">All</option>
+            </select>
+          </div>
+          <div>
+            <label class="lbl" for="filter-gate">Gate decision</label>
+            <select id="filter-gate">
+              <option value="">All</option>
+              <option value="auto">auto</option>
+              <option value="needs_review">needs_review</option>
+            </select>
+          </div>
+        </div>
+
+        <p id="list-empty" class="note" hidden></p>
+
+        <table id="list-table" hidden>
+          <thead>
+            <tr>
+              <th scope="col">Doc ID</th>
+              <th scope="col">Tier</th>
+              <th scope="col">Doctype</th>
+              <th scope="col">Gate decision</th>
+              <th scope="col" class="num">Confidence</th>
+            </tr>
+          </thead>
+          <tbody id="list-tbody"></tbody>
+        </table>
+      </section>
+
+      <section class="card" aria-labelledby="detail-heading" id="detail-section" hidden>
+        <h2 id="detail-heading">Document detail</h2>
+
+        <div id="detail-banner" class="warn" role="note"></div>
+
+        <p id="detail-loading" class="note">Loading&hellip;</p>
+        <p id="detail-error" class="note" hidden></p>
+
+        <div id="detail-body" hidden>
+          <p class="lbl">Doc ID</p>
+          <p id="d-docid" class="note"></p>
+
+          <p class="lbl">Classification</p>
+          <p id="d-doctype" class="note"></p>
+
+          <p class="lbl">Provenance</p>
+          <p id="d-provenance" class="note"></p>
+
+          <h3 class="lbl">Fields</h3>
+          <p id="d-fields-none" class="note" hidden></p>
+          <table id="d-fields-table" hidden>
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col">Value</th>
+                <th scope="col" class="num">Confidence</th>
+                <th scope="col">Source span</th>
+              </tr>
+            </thead>
+            <tbody id="d-fields-tbody"></tbody>
+          </table>
+          <pre id="d-ocr-text" class="pre" hidden></pre>
+          <p id="d-ocr-note" class="note" hidden></p>
+
+          <h3 class="lbl">Signals — separable, never blended</h3>
+          <table id="d-signals-table">
+            <thead>
+              <tr>
+                <th scope="col">Signal</th>
+                <th scope="col" class="num">Value</th>
+              </tr>
+            </thead>
+            <tbody id="d-signals-tbody"></tbody>
+          </table>
+          <p id="d-combined" class="note"></p>
+
+          <h3 class="lbl">Checks</h3>
+          <ul id="d-checks-list"></ul>
+
+          <h3 class="lbl">Deadline derivation</h3>
+          <p id="d-rule-applied" class="note"></p>
+          <p id="d-service" class="note"></p>
+          <ul id="d-steps-list"></ul>
+          <p id="d-deadline-end" class="note"></p>
+
+          <h3 class="lbl">Gate</h3>
+          <p id="d-gate" class="note"></p>
+        </div>
+      </section>
+    </main>
+    <script src="/document.js"></script>
+  </body>
+</html>

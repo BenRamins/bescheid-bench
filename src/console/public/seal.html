@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>The seal &mdash; operator console</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <main>
+      <p><a href="/">&larr; Back to the console</a></p>
+
+      <section class="card seal-card" aria-labelledby="seal-heading">
+        <h2 id="seal-heading">The sealed test split</h2>
+
+        <div class="warn" role="alert">
+          This is not part of the evaluation workflow above. The test split exists to
+          be read <strong>once</strong>, by a human, after a decision has already been
+          made on the dev split. Opening it here is recorded permanently in
+          <code>golden/SEAL.md</code> and the counter cannot be undone.
+        </div>
+
+        <p id="seal-loading" class="note">Loading&hellip;</p>
+
+        <div id="seal-status" hidden>
+          <p class="lbl">Current read count</p>
+          <p id="seal-count" class="note"></p>
+
+          <p id="seal-five-warning" class="warn" role="alert" hidden></p>
+
+          <p class="lbl">Read log</p>
+          <div id="seal-log" class="pre"></div>
+
+          <p class="lbl">Type <code>--i-am-reading-the-seal</code> to continue</p>
+          <input
+            id="seal-confirm"
+            type="text"
+            placeholder="--i-am-reading-the-seal"
+            autocomplete="off"
+            spellcheck="false"
+          />
+
+          <div class="run-actions">
+            <button type="button" id="seal-read-btn" disabled>Read the test split</button>
+            <span id="seal-read-status" class="tag">idle</span>
+          </div>
+        </div>
+
+        <div id="seal-result" hidden>
+          <p class="lbl">Revealed</p>
+          <div id="seal-result-banner" class="warn" role="note"></div>
+          <p id="seal-result-empty" class="note" hidden></p>
+          <table id="seal-result-table" hidden>
+            <thead>
+              <tr>
+                <th scope="col">Field</th>
+                <th scope="col" class="num">Precision</th>
+                <th scope="col" class="num">Recall</th>
+                <th scope="col" class="num">n</th>
+              </tr>
+            </thead>
+            <tbody id="seal-result-tbody"></tbody>
+          </table>
+          <p id="seal-result-note" class="note" hidden></p>
+        </div>
+      </section>
+    </main>
+    <script src="seal.js"></script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "algorithm": "sha256(doc_id) big-endian mod 100; < 60 dev, else test",
+  "dev_share": 60,
+  "counts": {
+    "dev": 13,
+    "test": 10
+  },
+  "assignments": {
+    "oparl-aarbergen-93": "dev",
+    "oparl-aarbergen-141": "test",
+    "oparl-aarbergen-192": "dev",
+    "oparl-aarbergen-193": "dev",
+    "oparl-aarbergen-198": "test",
+    "oparl-aarbergen-199": "dev",
+    "oparl-aarbergen-200": "dev",
+    "oparl-aarbergen-201": "dev",
+    "oparl-aldenhoven-2539": "dev",
+    "oparl-aldenhoven-2540": "test",
+    "oparl-aldenhoven-2541": "dev",
+    "oparl-aldenhoven-2544": "test",
+    "oparl-aldenhoven-1170": "test",
+    "oparl-aldenhoven-1173": "dev",
+    "oparl-aldenhoven-1174": "test",
+    "oparl-aldenhoven-1176": "test",
+    "oparl-huertgenwald-782": "dev",
+    "oparl-huertgenwald-785": "dev",
+    "oparl-huertgenwald-786": "test",
+    "oparl-huertgenwald-787": "dev",
+    "oparl-huertgenwald-789": "dev",
+    "oparl-huertgenwald-790": "test",
+    "oparl-huertgenwald-791": "test"
+  }
+}

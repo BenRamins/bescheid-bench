@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Operator console</title>
+    <link rel="stylesheet" href="index.css" />
+  </head>
+  <body>
+    <main>
+      <h1>Operator console</h1>
+      <p>
+        Corpus and ground truth is upstream of every number below. The first
+        card reads it read-only, names whose work it holds, and disables
+        regeneration before it is ever clicked once a person has started
+        curating or labelling.
+      </p>
+
+      <section class="card" aria-labelledby="corpus-heading">
+        <h2 id="corpus-heading">Corpus &amp; ground truth</h2>
+
+        <div id="corpus-banner" class="warn" role="note"></div>
+        <p id="corpus-loading" class="note">Loading&hellip;</p>
+
+        <div id="corpus-status-body" hidden>
+          <p class="lbl">manifest.json</p>
+          <p>
+            <span id="corpus-manifest-tag" class="tag"></span>
+            <span id="corpus-manifest-summary" class="note"></span>
+          </p>
+          <p id="corpus-manifest-tiers" class="note"></p>
+
+          <p class="lbl">golden/labels.jsonl</p>
+          <p>
+            <span id="corpus-labels-tag" class="tag"></span>
+            <span id="corpus-labels-summary" class="note"></span>
+          </p>
+
+          <p class="lbl">golden/splits.json</p>
+          <p id="corpus-splits-summary" class="note"></p>
+
+          <p class="lbl">golden/SEAL.md</p>
+          <p id="corpus-seal-summary" class="note"></p>
+
+          <div id="corpus-refusal" class="warn" role="alert" hidden>
+            <p class="lbl" style="margin: 0 0 var(--s2)">Regenerate corpus is disabled</p>
+            <div id="corpus-refusal-reasons"></div>
+          </div>
+        </div>
+
+        <p class="warn" role="note">
+          Set <code>"provenance": "human"</code> in <code>manifest.json</code>
+          before the first URL goes in. That one field arms every guard on this page &mdash; the
+          generator's refusal and the fixture fallback's &mdash; for the whole of the labelling
+          pass. <code>golden/labels.jsonl</code> cannot carry this rule instead: through
+          curating, fetching and the entire first labelling pass it legitimately still reads
+          <code>synthetic</code>.
+        </p>
+        <p class="note">
+          On a real corpus the demo is the wrong entry point &mdash; run
+          <code>fetch:corpus</code>, <code>pipeline</code>, then <code>eval --split=dev</code>
+          against the ground truth you already have.
+        </p>
+
+        <p class="lbl">Reset</p>
+        <p class="note">Deletes $DATA_DIR. golden/ and prompts/ are never touched.</p>
+        <label class="lbl" for="corpus-reset-yes">Type --yes to confirm</label>
+        <input id="corpus-reset-yes" type="text" placeholder="--yes" />
+
+        <div class="run-actions">
+          <button type="button" id="corpus-regen-btn" disabled>Regenerate corpus</button>
+          <button type="button" id="corpus-fetch-btn">Fetch corpus</button>
+          <button type="button" id="corpus-splits-btn">Assign splits</button>
+          <button type="button" id="corpus-validate-btn">Validate golden</button>
+          <button type="button" id="corpus-reset-btn" disabled>Reset</button>
+          <span id="corpus-status" class="tag">idle</span>
+        </div>
+
+        <div id="corpus-log" class="log" role="log" aria-live="polite"></div>
+      </section>
+
+      <section class="card" aria-labelledby="backends-heading">
+        <h2 id="backends-heading">Backend status</h2>
+
+        <div id="backends-warning" class="warn" role="alert" hidden></div>
+
+        <p id="backends-loading" class="note">Loading&hellip;</p>
+
+        <div id="backends-body" hidden>
+          <p class="lbl">OCR</p>
+          <p id="ocr-summary" class="note"></p>
+
+          <p class="lbl">LLM</p>
+          <p id="llm-summary" class="note"></p>
+          <p id="llm-endpoint" class="note" hidden></p>
+          <p id="llm-context" class="note" hidden></p>
+        </div>
+
+        <div class="run-actions">
+          <button type="button" id="probe-btn">Probe</button>
+          <span id="probe-status" class="tag">idle</span>
+        </div>
+        <pre id="probe-output" class="pre" hidden></pre>
+      </section>
+
+      <section class="card" aria-labelledby="metrics-heading">
+        <h2 id="metrics-heading">Metrics &mdash; dev split</h2>
+
+        <div id="metrics-banner" class="warn" role="note"></div>
+
+        <p id="metrics-loading" class="note">Loading&hellip;</p>
+
+        <div id="metrics-empty" class="note" hidden>
+          <p id="metrics-empty-message"></p>
+          <p id="metrics-empty-hint"><code>pnpm eval --split=dev</code></p>
+        </div>
+
+        <div id="metrics-counts" class="note" hidden></div>
+
+        <table id="metrics-table" hidden>
+          <thead>
+            <tr>
+              <th>Field</th>
+              <th class="num">Precision</th>
+              <th class="num">Recall</th>
+              <th class="num">n</th>
+            </tr>
+          </thead>
+          <tbody id="metrics-tbody"></tbody>
+        </table>
+
+        <div id="metrics-rules" hidden>
+          <h3 class="lbl">Match rules</h3>
+          <ul id="metrics-rules-list"></ul>
+        </div>
+
+        <p id="metrics-note" class="note" hidden></p>
+      </section>
+
+      <section class="card" aria-labelledby="sweep-heading">
+        <h2 id="sweep-heading">Threshold sweep &mdash; dev split</h2>
+
+        <div id="sweep-banner" class="warn" role="note"></div>
+
+        <p id="sweep-loading" class="note">Loading&hellip;</p>
+
+        <div id="sweep-body" class="thresh" hidden>
+          <div>
+            <label class="lbl" for="t">Gate threshold</label>
+            <input type="range" id="t" min="0" max="4" step="1" value="2" />
+            <div class="val-lg" id="tval"></div>
+
+            <div style="margin-top: var(--s3)">
+              <span class="lbl">Auto-processed</span><span class="val" id="cov"></span>
+            </div>
+            <div style="margin-top: var(--s2)">
+              <span class="lbl">Precision (auto)</span><span class="val" id="prec"></span>
+            </div>
+            <div class="stat-flag" id="bad-stat" style="margin-top: var(--s2)">
+              <span class="lbl">Wrong deadlines passed</span><span class="val" id="bad"></span>
+            </div>
+          </div>
+          <div>
+            <div class="bar">
+              <span class="auto" id="barauto"></span>
+              <span class="rev" id="barrev"></span>
+            </div>
+            <h3 class="lbl" style="margin-top: var(--s4)">All thresholds</h3>
+            <table id="sweep-table">
+              <thead>
+                <tr>
+                  <th scope="col">Threshold</th>
+                  <th scope="col" class="num">Coverage</th>
+                  <th scope="col" class="num">Precision (auto)</th>
+                  <th scope="col" class="num">Wrong deadlines passed</th>
+                </tr>
+              </thead>
+              <tbody id="sweep-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="queue-heading">
+        <h2 id="queue-heading">Review queue</h2>
+
+        <div id="queue-banner" class="warn" role="note"></div>
+
+        <p id="queue-loading" class="note">Loading&hellip;</p>
+
+        <p id="queue-summary" class="note" hidden></p>
+        <p id="queue-empty" class="note" hidden></p>
+
+        <table id="queue-table" hidden>
+          <thead>
+            <tr>
+              <th scope="col">Doc ID</th>
+              <th scope="col">Tier</th>
+              <th scope="col">Lowest signal</th>
+              <th scope="col">Gate reason</th>
+            </tr>
+          </thead>
+          <tbody id="queue-tbody"></tbody>
+        </table>
+      </section>
+
+      <section class="card" aria-labelledby="config-heading">
+        <h2 id="config-heading">Configuration</h2>
+        <p class="note">
+          Eight fields read from <code>.env</code>, resolved the same way <code>pnpm doctor</code>
+          resolves them: process environment beats <code>.env</code> beats the built-in default.
+          Saving a row writes only that field's line &mdash; the rest of <code>.env</code> is
+          untouched.
+        </p>
+
+        <p id="config-loading" class="note">Loading&hellip;</p>
+
+        <table id="config-table" hidden>
+          <thead>
+            <tr>
+              <th scope="col">Field</th>
+              <th scope="col">Value</th>
+              <th scope="col">Source</th>
+              <th scope="col">Save</th>
+            </tr>
+          </thead>
+          <tbody id="config-tbody"></tbody>
+        </table>
+
+        <p class="note">
+          Changing <code>GROUND_TRUTH_DIR</code> redirects where the ground truth
+          (<code>manifest.json</code>, <code>golden/</code>, labels) is read from and written to.
+        </p>
+
+        <p class="lbl">LLAMACPP_BASE_URL</p>
+        <p id="config-llamacpp" class="note"></p>
+      </section>
+
+      <section class="card" aria-labelledby="run-heading">
+        <h2 id="run-heading">Run a command</h2>
+        <p class="note">
+          Every command is a fixed, hardcoded key &mdash; the console never accepts a
+          shell string, a flag array, or a path from this form.
+        </p>
+
+        <label class="lbl" for="command">Command</label>
+        <select id="command">
+          <optgroup label="Diagnostics">
+            <option value="doctor">doctor</option>
+            <option value="smoke">smoke</option>
+            <option value="llm:probe">llm:probe</option>
+          </optgroup>
+          <optgroup label="Corpus &amp; ground truth">
+            <option value="generate:corpus">generate:corpus</option>
+            <option value="fetch:corpus">fetch:corpus</option>
+            <option value="assign:splits">assign:splits</option>
+            <option value="validate:golden">validate:golden</option>
+          </optgroup>
+          <optgroup label="Pipeline">
+            <option value="pipeline" selected>pipeline</option>
+            <option value="demo">demo</option>
+            <option value="demo:mini">demo:mini</option>
+          </optgroup>
+          <optgroup label="Evaluation">
+            <option value="eval">eval</option>
+          </optgroup>
+          <optgroup label="Review">
+            <option value="queue">queue</option>
+            <option value="explain">explain</option>
+          </optgroup>
+          <optgroup label="Reset">
+            <option value="reset">reset</option>
+          </optgroup>
+        </select>
+
+        <p id="run-blocked-note" class="warn" role="note" hidden></p>
+
+        <div id="fields"></div>
+
+        <div class="run-actions">
+          <button type="button" id="run-btn">Run</button>
+          <button type="button" id="cancel-btn" disabled>Cancel</button>
+          <span id="status" class="tag">idle</span>
+        </div>
+
+        <div id="log" class="log" role="log" aria-live="polite"></div>
+      </section>
+
+      <p class="seal-link-line">
+        <a href="/seal">The sealed test split</a> &mdash; not part of the workflow above.
+        Every open is recorded and cannot be undone.
+      </p>
+    </main>
+    <script src="index.js"></script>
+  </body>
+</html>

@@ -1,0 +1,73 @@
+{
+  "name": "bescheid-bench",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Measurement apparatus for a German administrative-notice extraction pipeline. Run 1: synthetic corpus, local adapters.",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/BenRamins/bescheid-bench.git"
+  },
+  "homepage": "https://github.com/BenRamins/bescheid-bench#readme",
+  "bugs": {
+    "url": "https://github.com/BenRamins/bescheid-bench/issues"
+  },
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint .",
+    "doctor": "tsx scripts/doctor.ts",
+    "console": "tsx scripts/console.ts",
+    "generate": "tsx src/generate/cli.ts",
+    "generate:corpus": "tsx scripts/generate-corpus.ts",
+    "fetch:corpus": "tsx scripts/fetch-corpus.ts",
+    "fetch:land-truth": "tsx scripts/fetch-land-truth.ts",
+    "assign:splits": "tsx scripts/assign-splits.ts",
+    "validate:golden": "tsx scripts/validate-golden.ts",
+    "ocr": "tsx scripts/ocr.ts",
+    "classify": "tsx scripts/classify.ts",
+    "extract": "tsx scripts/extract.ts",
+    "pipeline": "tsx scripts/pipeline.ts",
+    "queue": "tsx scripts/queue.ts",
+    "eval": "tsx scripts/eval.ts",
+    "explain": "tsx scripts/explain.ts",
+    "demo": "tsx scripts/demo.ts",
+    "demo:mini": "tsx scripts/demo-mini.ts",
+    "reset": "tsx scripts/reset.ts",
+    "smoke": "tsx scripts/smoke.ts",
+    "llm:probe": "tsx scripts/llm-probe.ts",
+    "fetch:benchmark": "tsx scripts/fetch-benchmark.ts",
+    "ocr:vlm": "tsx scripts/ocr-vlm-pass.ts",
+    "eval:ocr": "tsx scripts/eval-ocr.ts",
+    "fetch:oparl": "tsx scripts/fetch-oparl.ts",
+    "eval:ocr-ab": "tsx scripts/eval-ocr-ab.ts",
+    "authority:failures": "tsx scripts/authority-failures.ts",
+    "readme:numbers": "tsx scripts/readme-numbers.ts",
+    "oparl:no-vorlage": "tsx scripts/oparl-no-vorlage.ts",
+    "eval:authority-ab": "tsx scripts/eval-authority-ab.ts"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "1.0.3",
+    "pdf-lib": "1.17.1",
+    "pdfjs-dist": "6.2.108",
+    "tesseract.js": "7.0.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@types/node": "26.1.2",
+    "eslint": "10.8.0",
+    "tsx": "4.23.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.65.0",
+    "vitest": "4.1.10"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "esbuild"
+    ]
+  }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 150" role="img" aria-label="bescheid-bench">
+  <g transform="rotate(-1.6 320 75)">
+    <rect x="14" y="14" width="612" height="122" rx="6" fill="none" stroke="#3E8A66" stroke-width="3.5"/>
+    <rect x="24" y="24" width="592" height="102" rx="3" fill="none" stroke="#3E8A66" stroke-width="1.5"/>
+    <text x="320" y="76" text-anchor="middle"
+          font-family="'IBM Plex Mono','Cascadia Code',ui-monospace,Menlo,Consolas,monospace"
+          font-size="44" font-weight="700" letter-spacing="4" fill="#3E8A66">BESCHEID-BENCH</text>
+    <line x1="60" y1="94" x2="580" y2="94" stroke="#3E8A66" stroke-width="1" stroke-opacity="0.55"/>
+    <text x="320" y="114" text-anchor="middle"
+          font-family="'IBM Plex Mono','Cascadia Code',ui-monospace,Menlo,Consolas,monospace"
+          font-size="14" letter-spacing="3" fill="#7E8A85">EXTRACTION · FRIST · REFUSAL — MEASURED, LOCALLY</text>
+  </g>
+</svg>

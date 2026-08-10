@@ -1,0 +1,13 @@
+{
+  "doc_id": "fixture-draft-without-deadline",
+  "summary": "Das Finanzamt Köln-Süd hat einen Grundsteuermessbescheid erlassen. Der Bescheid setzt den Messbetrag für Ihr Grundstück neu fest. Gegen die Festsetzung kann innerhalb der gesetzlichen Frist Einspruch eingelegt werden. Die Frist endet am 28.05.2025. Bis dahin sollten die zugrunde gelegten Grundstücksdaten geprüft werden.",
+  "action_items": [
+    "Prüfen Sie die im Bescheid genannten Grundstücksdaten bis zum 28.05.2025.",
+    "Senden Sie uns den vollständigen Bescheid einschließlich aller Anlagen zu.",
+    "Teilen Sie uns mit, ob die Flächenangaben mit Ihren Unterlagen übereinstimmen."
+  ],
+  "draft_reply": "Betreff: Bescheid vom 2025-04-23, Aktenzeichen 143 271 50815\n\nSehr geehrte Damen und Herren,\n\nuns liegt ein Grundsteuermessbescheid des Finanzamt Köln-Süd vor. Der Bescheid setzt den Grundsteuermessbetrag für Ihr Grundstück neu fest.\n\nGegen diese Festsetzung kann Einspruch eingelegt werden. Damit wir die Festsetzung vor Ablauf der Frist prüfen können, senden Sie uns bitte den vollständigen Bescheid mit allen Anlagen sowie Ihre Unterlagen zu den Grundstücksdaten zu.\n\nOb ein Einspruch im Ergebnis sinnvoll ist, können wir Ihnen nach Durchsicht der Unterlagen mitteilen.\n\nMit freundlichen Grüßen\n",
+  "deadline_end": "2025-05-28",
+  "issuing_authority": "Finanzamt Köln-Süd - Abteilung Grundsteuer",
+  "rule_applied": "§ 122 Abs. 2 Nr. 1 AO / § 108 Abs. 3 AO / § 355 Abs. 1 AO"
+}

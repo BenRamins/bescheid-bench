@@ -1,0 +1,89 @@
+# Written, never executed — run-1 decision 10 defers CI execution to run 2.
+#
+# It evaluates the dev split only. The sealed split (golden/SEAL.md) is meant to
+# be opened once, by a human, after the decision is already made — so no job here
+# may ever ask for it, by any flag. A CI system reading the sealed split on every
+# push is exactly the contamination the seal exists to prevent, and the last step
+# fails the build if the read counter ever moves.
+name: eval
+
+permissions:
+  contents: read
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  eval:
+    name: typecheck, lint, suite and the dev-split metrics
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Resolve configuration
+        # No key is needed and none may be requested; doctor self-heals .env.
+        run: pnpm run doctor
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Suite
+        # Offline: the LLM has no endpoint here, and the OCR language data is
+        # vendored into the repo.
+        env:
+          LLM_ADAPTER: fixture
+        run: pnpm test
+
+      - name: Pipeline
+        env:
+          LLM_ADAPTER: fixture
+        run: pnpm demo
+
+      - name: Dev-split metrics
+        env:
+          LLM_ADAPTER: fixture
+        run: pnpm eval --split=dev
+
+      - name: Threshold trade-off
+        env:
+          LLM_ADAPTER: fixture
+        run: pnpm eval --sweep
+
+      - name: Smoke
+        env:
+          LLM_ADAPTER: fixture
+        run: pnpm smoke
+
+      - name: The seal is unread
+        # Fails the build if anything in this run opened the test split.
+        run: grep -q 'test_reads: 0' golden/SEAL.md
+
+      - name: Upload run records
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-run-records
+          path: |
+            data/results/eval-*.json
+            data/results/sweep-*.json
+          if-no-files-found: warn

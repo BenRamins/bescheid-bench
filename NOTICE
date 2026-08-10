@@ -1,0 +1,78 @@
+bescheid-bench
+Copyright 2026 Amr Bennis
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This repository reads several third-party data sources at evaluation time.
+None of the underlying third-party documents or datasets are redistributed
+in this repository — only URLs, SHA-256 digests, and derived metadata
+(labels, splits, seals) that this project produced are committed. See
+DATA-LICENSE.md for the licence covering this repository's own synthetic
+corpus and labels.
+
+## XFUND-DE
+
+Source: https://github.com/doc-analysis/XFUND
+Release: v1.0, published 2021-05-31 (German subset)
+Licence: CC BY-NC-SA 4.0 (Creative Commons Attribution-NonCommercial-ShareAlike 4.0)
+
+This licence carries a non-commercial clause. Nothing from XFUND-DE is
+redistributed in this repository: only the SHA-256 digests and URLs of its
+assets are committed (see BENCHMARKS.md); the archive itself is fetched
+on demand into a git-ignored directory and is never checked in.
+
+Citation: Yiheng Xu, Tengchao Lv, Lei Cui, Guoxin Wang, Yijuan Lu, Dinei
+Florencio, Cha Zhang, Furu Wei. XFUND: A Benchmark Dataset for Multilingual
+Visually Rich Form Understanding. Findings of ACL 2022.
+
+## OParl — German municipal open data
+
+Real German municipal council documents, read via each municipality's OParl
+API. This repository queries four endpoints, pinned in `src/corpus/oparl.ts`
+and cited in BENCHMARKS.md:
+
+- Gemeinde Aarbergen (Hessen) — licence as published at
+  https://rim.ekom21.de/aarbergen/webservice/oparl/v1.1/system
+- Gemeinde Aldenhoven (Nordrhein-Westfalen) — licence as published at
+  https://ratsinfo.aldenhoven.de/webservice/oparl/v1.1/system
+- Gemeinde Kall (Nordrhein-Westfalen) — licence as published at
+  https://sdnetrim.kdvz-frechen.de/rim4550/webservice/oparl/v1.1/system
+  (queried; contributed no documents to the corpus that shipped)
+- Gemeinde Hürtgenwald (Nordrhein-Westfalen) — licence as published at
+  https://sdnetrim.kdvz-frechen.de/rim4220/webservice/oparl/v1.1/system
+
+The OParl endpoint registry itself is at https://dev.oparl.org/api/endpoints.
+No repository document names a specific licence for any of these four
+municipalities' open data — each publishes under its own terms as stated at
+its own endpoint above, and none is asserted here beyond that. Only hashes,
+URLs, and derived metadata (`manifest.oparl.json`, `golden/labels.oparl.jsonl`,
+`golden/splits.oparl.json`, `golden/SEAL.oparl.md`) are committed; no source
+document is redistributed.
+
+## GeoNames
+
+Source: https://download.geonames.org/export/zip/DE.zip
+Licence: CC BY 4.0
+Attribution: GeoNames.org (CC BY 4.0) — https://www.geonames.org/
+
+Vendored as `vendor/land-truth/geonames-DE.txt.gz`. Provenance recorded in
+`vendor/land-truth/SOURCES.md`.
+
+## OpenPLZ API
+
+Source: https://www.openplzapi.org/
+Licence: dl-de/by-2-0 + ODbL
+Attribution: OpenPLZ API (dl-de/by-2-0, ODbL), Destatis-derived —
+https://www.openplzapi.org/
+
+Vendored as `vendor/land-truth/openplz-municipalities.ndjson.gz`. Provenance
+recorded in `vendor/land-truth/SOURCES.md`.
+
+## Tesseract OCR — `deu.traineddata`
+
+Source: the Tesseract OCR project — https://github.com/tesseract-ocr
+Licence: Apache License 2.0, as published by the Tesseract OCR project's
+`tessdata` repositories.
+
+Vendored as `vendor/tessdata/deu.traineddata.gz` so the OCR fallback path
+runs fully offline (run-1 decision 12).

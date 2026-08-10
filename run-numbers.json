@@ -1,0 +1,42 @@
+{
+  "synthetic": {
+    "issuing_authority": "0.714/0.500",
+    "aktenzeichen": "0.933/0.933",
+    "bescheid_date": "1.000/0.933",
+    "deadline_end": "1.000/0.533"
+  },
+  "syntheticDocuments": 33,
+  "oparl": {
+    "issuing_authority": "0.200/0.154"
+  },
+  "oparlDocuments": 13,
+  "oparlExcluded": [
+    "aktenzeichen",
+    "bescheid_date"
+  ],
+  "noVorlage": {
+    "documents": 23,
+    "unknownOnEvidence": 23,
+    "misclassified": 0,
+    "remedyHeading": 0,
+    "remedyPhrase": 0
+  },
+  "authorityAb": {
+    "scored": 33,
+    "fired": 15,
+    "beforeAuthorityRecall": "0.500",
+    "afterAuthorityRecall": "0.967",
+    "beforeDeadlineRecall": "0.567",
+    "afterDeadlineRecall": "0.900",
+    "beforeCoverage": "0.485",
+    "afterCoverage": "0.455",
+    "enabledByDefault": false
+  },
+  "ocr": {
+    "local": "0.846",
+    "vlm": "0.690"
+  },
+  "ocrPages": 199,
+  "cleanAdmitted": "1.000",
+  "degradedHeld": "0.933"
+}

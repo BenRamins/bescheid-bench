@@ -1,0 +1,168 @@
+{
+  "version": 1,
+  "provenance": "oparl-metadata",
+  "generated_by": "pnpm fetch:oparl over 4 endpoints from https://dev.oparl.org/api/endpoints",
+  "documents": [
+    {
+      "doc_id": "oparl-aarbergen-93",
+      "source_url": "https://rim.ekom21.de/aarbergen/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZawUctyNeAq5W02o3plzpuPfisiXK3QpORqQPqX_G13p/Beschlussvorlage_Gemeindevertretung_VL-22-2013.pdf",
+      "expected_sha256": "208703f617d03e8596a5f60859e8947cc96e1e0834e580c763c59e7e7ef356c4",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-aarbergen-141",
+      "source_url": "https://rim.ekom21.de/aarbergen/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZWIGsNEGvrY-RotX6tY-Ltcq33B-6EEgH7O-4RIQ0RvC/Beschlussvorlage_Gemeindevertretung_VL-23-2013.pdf",
+      "expected_sha256": "b967ed237dd8574028519266cd6b605cec4b9c58803edaee76efc20811805e3f",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-aarbergen-192",
+      "source_url": "https://rim.ekom21.de/aarbergen/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZf84rAte0MVTsqT8_LWfVpBht2KQcv6M0PV_q0t0Izfj/Beschlussvorlage_Gemeindevertretung_VL-32-2013.pdf",
+      "expected_sha256": "37044d9ee70fa97fb1d6883b1d62c9a9d2f01d2ca018fe228110631224e62538",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-aarbergen-193",
+      "source_url": "https://rim.ekom21.de/aarbergen/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZSbk8brbb7ga6Fa-QjtnZiUM1mRVxhiNE9jvQk2IaxWl/Beschlussvorlage_Gemeindevertretung_VL-33-2013.pdf",
+      "expected_sha256": "62b4b43eb3d84ad4d8f0b941082e3cb437ab11483dc42384b6de05640e4c8130",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-aarbergen-198",
+      "source_url": "https://rim.ekom21.de/aarbergen/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZRIHv0ebv7PkVqdsJOFw6Yt1Q3yHo-5uA0DSqFH-HoDD/Anfrage_Fraktionen_ANFFR-1-2013.pdf",
+      "expected_sha256": "9edc831093a65a626b1d0ec6f4035a5c1def915bc9bde364ed63c54870c70a87",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-aarbergen-199",
+      "source_url": "https://rim.ekom21.de/aarbergen/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZaObeGFHOu9GeprEyTieA1gvCQK5tDN0xnjrnJ7grx4z/Antraege_Fraktionen_ANTFR-1-2013.pdf",
+      "expected_sha256": "36ed0c5a682f8ff11f47c78013aa3417d984c15210928474a4b68ff8aa8d174c",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-aarbergen-200",
+      "source_url": "https://rim.ekom21.de/aarbergen/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZdC-RMunZfVOrboBFPHylmZNRa2rq-iwXG8TbFAze7IO/Antraege_Fraktionen_ANTFR-2-2013.pdf",
+      "expected_sha256": "8f3ded26d62dd07e4e2a90639ee20d106912c0c346588227f2fa0da57fc55dfe",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-aarbergen-201",
+      "source_url": "https://rim.ekom21.de/aarbergen/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZdHb00aJn0a-P4FsMRar59Gq9Dy2BIdc7S-I8i-Az9Gz/Beschlussvorlage_Gemeindevertretung_VL-34-2013_1._Ergaenzung.pdf",
+      "expected_sha256": "268c8b8651eb3f60d12208e60ab8ae7d6d129b5fac00a1da7bc3997fcd3ffa5b",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-aldenhoven-2539",
+      "source_url": "https://ratsinfo.aldenhoven.de/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZQD7K-ynDP5i7Ai7n5Eri4iBy3IQiOp8WUMv5GhDDdqL/Mitteilungsvorlage_69-2010.pdf",
+      "expected_sha256": "39b92670caf8bf922591294c907543fcaaaeee7dbc0c5d07a87404b795f706be",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-aldenhoven-2540",
+      "source_url": "https://ratsinfo.aldenhoven.de/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZYEuY4qP9_iNDFfxycBKGeOgBqQHxCxhEEN-WaiwKuRO/Mitteilungsvorlage_70-2010.pdf",
+      "expected_sha256": "0f31b492c9d40a3d19d73e029a89ac24c6993321902dab98b1b5c2e10f6f6515",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-aldenhoven-2541",
+      "source_url": "https://ratsinfo.aldenhoven.de/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZWDJyWfIRF_dq861AVaW3xsmgntlMLPmd7TYUJFHRuSL/Mitteilungsvorlage_71-2010.pdf",
+      "expected_sha256": "0041906c7d54f22eff3f1188f475d088cf3c39d94035b8de76e4f5a9ce891c6e",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-aldenhoven-2544",
+      "source_url": "https://ratsinfo.aldenhoven.de/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZT72cNUiS30b33bOfrrDuoMF9ZBg0jyTef6-8U2oHJ7H/Mitteilungsvorlage_74-2010.pdf",
+      "expected_sha256": "b7409512f5080b2e20a7cbc85067c296baf8cecab7cf7bb67672c1ccfa8c6b1b",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-aldenhoven-1170",
+      "source_url": "https://ratsinfo.aldenhoven.de/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZTtXQpGwYggPxyKiek8-LwTJpTrRjW2fzZQXuJx4yZCo/Beschlussvorlage_2-2001.pdf",
+      "expected_sha256": "1937a6f7c57b65cf63e33debf09e78ac9fcb44dd4a1b3d1568a9e73f29d8d100",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-aldenhoven-1173",
+      "source_url": "https://ratsinfo.aldenhoven.de/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZd2v3797m4-DeXJylGDhMiimG5WYhK65snPE-4GuMLa5/Beschlussvorlage_4-2001.pdf",
+      "expected_sha256": "773257afebfc8442e29314b62981445ee8c57ac68c6e66db0ce4b8e3579b3c6b",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-aldenhoven-1174",
+      "source_url": "https://ratsinfo.aldenhoven.de/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZQCOb46Op3c6pnzq2Q9KKjpto90_8URr1SIYMQCoFq_o/Beschlussvorlage_5-2001.pdf",
+      "expected_sha256": "d6407fcab347865d3b8e69ba6e64721d44bbb98137c12b097457c1e2710b9b75",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-aldenhoven-1176",
+      "source_url": "https://ratsinfo.aldenhoven.de/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZeixzzgWeicjGCa2Wb6k2zXe4r2U3P9vJ6T-xz1VfHXy/Beschlussvorlage_7-2001.pdf",
+      "expected_sha256": "df90534f71f55a171926814173ed53af2df4c6120a42c63f85e42422c8d8189b",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-huertgenwald-782",
+      "source_url": "https://sdnetrim.kdvz-frechen.de/rim4220/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZf1OoGeu1Jtq77kflYY8jiYWgZMcPlC3bLB64JGFIe1D/Beschlussvorlage_159-2006.pdf",
+      "expected_sha256": "012414fde80bcdb9633d5c767a7ceaecd2572f27e9bb602f437ca9bdf2ba8a57",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-huertgenwald-785",
+      "source_url": "https://sdnetrim.kdvz-frechen.de/rim4220/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZegXNRlQF7ort6LYdfuVPlZoZYGh8jgeu_O2mQeUxRIr/Beschlussvorlage_1-2007.pdf",
+      "expected_sha256": "46f936915e577e2652958a627b4e466a81dcf3cbb19347cc688d1dda40c4930d",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-huertgenwald-786",
+      "source_url": "https://sdnetrim.kdvz-frechen.de/rim4220/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZfbqo3Wy6JomWtIbChbENkY3XiS6ccpMZKqlOjUG2Dix/Beschlussvorlage_2-2007.pdf",
+      "expected_sha256": "c4a807fe2d1342417221989f4da77c9644a9141b7e4d54e2c3347a92bebc496b",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-huertgenwald-787",
+      "source_url": "https://sdnetrim.kdvz-frechen.de/rim4220/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZToDHD2t653CKgphFTTI_PZMOfliGTRQ78baBkpTEmQ_/Beschlussvorlage_3-2007.pdf",
+      "expected_sha256": "392be58c2ee174082a24c4407421b2c023fda6c2960c7ef1f38c7363d47f76c4",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-huertgenwald-789",
+      "source_url": "https://sdnetrim.kdvz-frechen.de/rim4220/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZTzDDf6SaCuMAcv6q68Z3UI155VPybGN_QNi9Sw9-ai-/Beschlussvorlage_5-2007.pdf",
+      "expected_sha256": "e3480d89d0bcaba69624def6fc01f5196d5437bd36a170f9bd3bd7487c69d632",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-huertgenwald-790",
+      "source_url": "https://sdnetrim.kdvz-frechen.de/rim4220/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZdMM5ITTNPrt4IhmnyxCRGO3wvk667HNCX6Lx7ko7Td4/Beschlussvorlage_6-2007.pdf",
+      "expected_sha256": "47bd652261d16cdebbdbe0b24cc64cd5cd0df76b8d1b3ed6f29e0a97bc06dff3",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    },
+    {
+      "doc_id": "oparl-huertgenwald-791",
+      "source_url": "https://sdnetrim.kdvz-frechen.de/rim4220/webservice/oparl/v1.1/body/1/files/UGhVM0hpd2NXNFdFcExjZUMpYYGv0Rfw_dfENjtndFra9x8d2ZNiNp17JEFTPVxM/Beschlussvorlage_7-2007.pdf",
+      "expected_sha256": "17a7b4a007dd9b33f9251bf1507e9f0ad92bbd8ba66a1b5c8669de6163526e5f",
+      "doctype_hint": "kommunale_vorlage",
+      "tier": "clean"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$comment": [
+    "The thresholds `pnpm eval --sweep` walks. Five points spanning 'automate",
+    "almost everything' to 'automate almost nothing', so the trade-off is visible",
+    "as a curve rather than argued from one tuned figure.",
+    "",
+    "Adding or removing an entry changes the number of rows in the sweep table —",
+    "that is deliberate: the table is generated from this list, not hard-coded."
+  ],
+  "thresholds": [0.5, 0.7, 0.85, 0.95, 0.99]
+}

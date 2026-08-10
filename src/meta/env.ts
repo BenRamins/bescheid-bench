@@ -1,0 +1,186 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { dirname, isAbsolute, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+/**
+ * The preflight fields, with their self-heal values.
+ *
+ * Six come from the build plan's preflight list. `GROUND_TRUTH_DIR` is the seventh, added
+ * for R4: it names the tree holding `manifest.json` and `golden/`, so a process
+ * can be pointed at a disposable copy of the ground truth instead of the corpus
+ * under evaluation. `pnpm test` is the only caller that sets it; everything else
+ * takes the default `.`, which resolves to the repo root.
+ *
+ * **R0 replaced the `OLLAMA_*` pair.** They were dead and, worse, misleading:
+ * `LLM_ADAPTER` had been `llamacpp` for some time, `ollama_reachable` was false
+ * on every run, and `OLLAMA_MODEL=llama3.1:8b` sat in the config file while a
+ * 35B model actually produced every result. A reader would have found that. The
+ * backend in use had *no* configuration at all — it was located by scanning a
+ * log directory — which is exactly why two concurrently-loaded models could be
+ * bound to the wrong adapter without anything noticing.
+ *
+ * What replaces them names the two model *ids*, because the id is the only thing
+ * about a local backend that is stable across restarts. The Ollama transport
+ * itself is kept and repurposed: `OCR_VLM_TRANSPORT=ollama` sends page images to
+ * Ollama's native `POST /api/chat`, the one endpoint on a normal machine with a
+ * fixed address.
+ *
+ * Six of these default to the empty string. That is not an oversight: a model id
+ * this host does not have, or a base URL whose port has since moved, is worse
+ * than nothing, and `src/llm/resolve.ts` resolves an empty value by *asking the
+ * live backends* rather than by trusting a guess. `LLM_API_KEY` is the one field
+ * only a human holds — it is never invented, and its absence is reported rather
+ * than papered over.
+ */
+export const PREFLIGHT_DEFAULTS = {
+  OCR_ADAPTER: 'local',
+  LLM_ADAPTER: 'llamacpp',
+  /** The extraction model id. Empty means "the only model loaded", and raises if there are two. */
+  EXTRACTION_MODEL: '',
+  /** Optional: `src/llm/resolve.ts` discovers the endpoint when this is empty. */
+  LLM_BASE_URL: '',
+  /** `[HUMAN]`. Required by Unsloth Studio's external API; never invented here. */
+  LLM_API_KEY: '',
+  /** `ollama` or `openai` — how page images reach the vision model. */
+  OCR_VLM_TRANSPORT: 'openai',
+  OCR_VLM_BASE_URL: '',
+  OCR_VLM_MODEL: '',
+  /** `[HUMAN]`, optional. Falls back to `LLM_API_KEY`. */
+  OCR_VLM_API_KEY: '',
+  DATA_DIR: './data',
+  GATE_THRESHOLD: '0.85',
+  GROUND_TRUTH_DIR: '.',
+  PIPELINE_CONCURRENCY: '1',
+} as const;
+
+export type PreflightKey = keyof typeof PREFLIGHT_DEFAULTS;
+
+export const PREFLIGHT_KEYS = Object.keys(PREFLIGHT_DEFAULTS) as PreflightKey[];
+
+/**
+ * Keys whose resolved value may legitimately be empty.
+ *
+ * `pnpm doctor` reports `healed` — the fields it just wrote a default into — and
+ * a field whose default *is* empty has nothing to heal. Reporting it every run
+ * would turn a signal that means "this machine needed setting up" into constant
+ * noise, and would rewrite `.env` on every invocation to no effect.
+ */
+export const PREFLIGHT_OPTIONAL: ReadonlySet<PreflightKey> = new Set(
+  PREFLIGHT_KEYS.filter((key) => PREFLIGHT_DEFAULTS[key] === ''),
+);
+
+/**
+ * The placeholder `.env.example` carries for a field only a human can fill.
+ *
+ * Copying the example to `.env` is the normal first move, and it must not leave
+ * the literal string `[HUMAN]` being sent as a bearer token — that produces a
+ * 401 whose message blames a rejected key when in truth no key was ever set.
+ * Resolved as absent instead, which is the state it actually describes.
+ */
+export const HUMAN_PLACEHOLDER = '[HUMAN]';
+
+/** Repo root, derived from this file's location (src/meta/env.ts → ../..). */
+export const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+export const envPath = resolve(repoRoot, '.env');
+
+/** Parse a dotenv-shaped string. Only `KEY=value` lines count; `#` starts a comment. */
+export function parseDotenv(source: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  for (const rawLine of source.split(/\r?\n/)) {
+    const line = rawLine.trim();
+    if (line === '' || line.startsWith('#')) continue;
+    const eq = line.indexOf('=');
+    if (eq === -1) continue;
+    const key = line.slice(0, eq).trim();
+    let value = line.slice(eq + 1).trim();
+    if (
+      (value.startsWith('"') && value.endsWith('"')) ||
+      (value.startsWith("'") && value.endsWith("'"))
+    ) {
+      value = value.slice(1, -1);
+    }
+    if (key !== '') out[key] = value;
+  }
+  return out;
+}
+
+/** Serialise preflight values back to a `.env` file body, in declaration order. */
+export function serialiseDotenv(values: Record<string, string>): string {
+  const lines = [
+    '# Generated by `pnpm doctor`. Every value here is self-healed from a default;',
+    '# none of them is a secret. See .env.example for what each field does.',
+    '',
+  ];
+  for (const key of PREFLIGHT_KEYS) {
+    lines.push(`${key}=${values[key] ?? PREFLIGHT_DEFAULTS[key]}`);
+  }
+  return lines.join('\n') + '\n';
+}
+
+/** Read `.env` if it exists. Missing file is not an error — that is the point. */
+export function readEnvFile(path: string = envPath): Record<string, string> {
+  if (!existsSync(path)) return {};
+  return parseDotenv(readFileSync(path, 'utf8'));
+}
+
+/** Where a resolved preflight value came from — OC-02's config view surfaces this per field. */
+export type PreflightSource = 'process env' | '.env' | 'built-in default';
+
+export interface ResolvedPreflightField {
+  readonly value: string;
+  readonly source: PreflightSource;
+}
+
+/**
+ * `resolvePreflight`'s precedence order, plus which branch was taken for
+ * each key: process environment beats `.env` beats the built-in default.
+ * Only the known keys are read from the environment so an unrelated host
+ * variable can never leak into the run. `resolvePreflight` below is a thin
+ * projection of this onto just the values, so the two can never drift apart
+ * into two competing notions of precedence.
+ */
+export function resolvePreflightDetailed(
+  fileValues: Record<string, string> = readEnvFile(),
+  processEnv: NodeJS.ProcessEnv = process.env,
+): Record<PreflightKey, ResolvedPreflightField> {
+  const out = {} as Record<PreflightKey, ResolvedPreflightField>;
+  const set = (value: string | undefined): boolean =>
+    value !== undefined && value !== '' && value !== HUMAN_PLACEHOLDER;
+  for (const key of PREFLIGHT_KEYS) {
+    const fromProcess = processEnv[key];
+    const fromFile = fileValues[key];
+    if (set(fromProcess)) {
+      out[key] = { value: fromProcess!, source: 'process env' };
+    } else if (set(fromFile)) {
+      out[key] = { value: fromFile!, source: '.env' };
+    } else {
+      out[key] = { value: PREFLIGHT_DEFAULTS[key], source: 'built-in default' };
+    }
+  }
+  return out;
+}
+
+/**
+ * Preflight values in precedence order: process environment beats `.env` beats
+ * the built-in default. Only the known keys are read from the environment so an
+ * unrelated host variable can never leak into the run.
+ */
+export function resolvePreflight(
+  fileValues: Record<string, string> = readEnvFile(),
+  processEnv: NodeJS.ProcessEnv = process.env,
+): Record<PreflightKey, string> {
+  const detailed = resolvePreflightDetailed(fileValues, processEnv);
+  const out = {} as Record<PreflightKey, string>;
+  for (const key of PREFLIGHT_KEYS) out[key] = detailed[key].value;
+  return out;
+}
+
+/**
+ * Resolve a directory-valued preflight field against the repo root, so every
+ * entry point agrees on it whatever its working directory. Used by `DATA_DIR`
+ * and `GROUND_TRUTH_DIR`.
+ */
+export function resolveDataDir(value: string): string {
+  return isAbsolute(value) ? value : resolve(repoRoot, value);
+}
