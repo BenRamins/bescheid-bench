@@ -24,7 +24,7 @@ export const EXTRACT_PROMPT_VERSION = 'extract.v2';
 
 export const REPAIR_PREFIX =
   'Deine vorherige Antwort war nicht gültig. Korrigiere genau die folgenden Punkte und ' +
-  'antworte erneut ausschliesslich mit JSON nach dem Schema:';
+  'antworte erneut ausschließlich mit JSON nach dem Schema:';
 
 /**
  * A value the page does not literally contain may still be right — OCR damage,

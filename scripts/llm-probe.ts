@@ -18,7 +18,7 @@ const PROBE_SCHEMA = {
 } as const;
 
 const PROMPT = [
-  'Antworte ausschliesslich mit JSON nach dem vorgegebenen Schema.',
+  'Antworte ausschließlich mit JSON nach dem vorgegebenen Schema.',
   'Setze "ok" auf true, "doctype" auf den Typ des Dokuments und "note" auf eine kurze Bemerkung.',
   '',
   DOCUMENT_START,

@@ -31,7 +31,7 @@ export const GENERATE_PROMPT_VERSION = 'generate.v2';
 
 export const REPAIR_PREFIX =
   'Deine vorherige Antwort war nicht gültig. Korrigiere genau die folgenden Punkte und ' +
-  'antworte erneut ausschliesslich mit JSON nach dem Schema:';
+  'antworte erneut ausschließlich mit JSON nach dem Schema:';
 
 /**
  * Bounds on what the model may return.
@@ -62,7 +62,7 @@ export const GENERATION_ANSWER = z.object({
     .string()
     .min(1)
     .max(MAX_DRAFT_LENGTH)
-    .describe('Fliesstext einer E-Mail an die Mandantschaft, ohne Betreffzeile.'),
+    .describe('Fließtext einer E-Mail an die Mandantschaft, ohne Betreffzeile.'),
 });
 
 export type GenerationAnswer = z.infer<typeof GENERATION_ANSWER>;
